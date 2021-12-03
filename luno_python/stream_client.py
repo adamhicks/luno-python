@@ -80,7 +80,8 @@ class _MarketStreamState:
             return
 
         seq = update['sequence']
-        if int(seq) - int(self._sequence) != 1:
+        sequenceChange = (seq - self._sequence)
+        if sequenceChange != 1:
             raise OutOfOrderMessageException()
 
         trades = update.get('trade_updates')
