@@ -80,7 +80,11 @@ class _MarketStreamState:
             return
 
         seq = update['sequence']
+<<<<<<< HEAD
         sequenceChange = int(seq) - int(self._sequence)
+=======
+        sequenceChange = (seq - self._sequence)
+>>>>>>> c6394a1e0b17298a0d894d597f6dc8c68fb98f93
         if sequenceChange != 1:
             raise OutOfOrderMessageException()
 
